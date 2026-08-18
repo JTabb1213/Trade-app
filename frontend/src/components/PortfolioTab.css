@@ -1,0 +1,685 @@
+/* PortfolioTab — the logged-in "home": hero total + summed value curve + per-wallet bars. Uses the same
+   design tokens as the rest of the dashboard (WalletPerformanceChart / EquityCurve) so it reads as one app. */
+
+.pf {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 8px 4px 40px;
+}
+
+.pf__error {
+  color: var(--critical);
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.pf__empty {
+  color: var(--text-muted);
+  font-size: 14px;
+  text-align: center;
+  padding: 48px 12px;
+}
+
+/* ---- hero ---- */
+.pf__hero {
+  margin: 8px 0 20px;
+}
+
+.pf__hero-label {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.pf__hero-value {
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.1;
+  margin-top: 2px;
+}
+
+.pf__hero-delta {
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.pf__hero-delta.pos {
+  color: var(--delta-good-text);
+}
+
+.pf__hero-delta.neg {
+  color: var(--critical);
+}
+
+.pf__hero-win {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* ---- chart ---- */
+.pf__chart {
+  position: relative;
+  width: 100%;
+}
+
+.pf__svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  cursor: crosshair;
+}
+
+.pf__chart-empty {
+  color: var(--text-muted);
+  font-size: 13px;
+  text-align: center;
+  padding: 56px 0;
+}
+
+.pf__line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.pf__line.pos {
+  stroke: var(--series-1);
+}
+.pf__line.neg {
+  stroke: var(--critical);
+}
+
+.pf__area {
+  stroke: none;
+}
+.pf__area.pos {
+  fill: var(--series-1);
+  opacity: 0.1;
+}
+.pf__area.neg {
+  fill: var(--critical);
+  opacity: 0.1;
+}
+
+.pf__dot.pos {
+  fill: var(--series-1);
+}
+.pf__dot.neg {
+  fill: var(--critical);
+}
+
+.pf__crosshair {
+  stroke: var(--baseline);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+  vector-effect: non-scaling-stroke;
+}
+
+.pf__hoverdot {
+  fill: var(--text-primary);
+  pointer-events: none;
+}
+
+.pf__tip {
+  position: absolute;
+  top: -4px;
+  transform: translateX(-50%);
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  z-index: 2;
+}
+
+.pf__tip-when {
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.pf__tip-val strong {
+  color: var(--text-primary);
+}
+
+.pf__axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* ---- range selector (1D / 1W / 1M / 1Y / ALL) ---- */
+.pf__ranges {
+  display: flex;
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.pf__ranges button {
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  background: none;
+  color: var(--text-muted);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 5px 14px;
+  cursor: pointer;
+}
+
+.pf__ranges button:hover {
+  color: var(--text-secondary);
+}
+
+.pf__ranges button.is-active {
+  color: var(--text-primary);
+  border-color: var(--border);
+  background: var(--surface-1);
+}
+
+/* ---- view-only banner + prompt ---- */
+.pf__viewonly {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+  background: var(--warning-soft, color-mix(in srgb, var(--warning) 16%, transparent));
+  border: 1px solid color-mix(in srgb, var(--warning) 45%, transparent);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin: 4px 0 16px;
+}
+.pf__viewonly-text { font-size: 13px; color: var(--text-secondary); }
+.pf__viewonly-text strong { color: var(--text-primary); }
+.pf__viewonly-btn {
+  flex: none;
+  font: inherit;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 12.5px;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: var(--pill);
+  padding: 7px 14px;
+  cursor: pointer;
+}
+.pf__viewonly-btn:hover { background: var(--accent-press); }
+
+.pf__vo { display: flex; flex-direction: column; }
+.pf__vo-body { margin: 8px 0 4px; font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+.pf__vo-primary {
+  width: 100%;
+  margin-top: 16px;
+  font: inherit;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 15px;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: 14px;
+  padding: 15px;
+  cursor: pointer;
+}
+.pf__vo-primary:hover { background: var(--accent-press); }
+.pf__vo-ghost {
+  width: 100%;
+  margin-top: 9px;
+  font: inherit;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-secondary);
+  background: none;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+}
+
+/* ---- sub-account switcher (page top bar) ---- */
+.pf__subbar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 4px 0 18px;
+}
+.pf__sa {
+  font: inherit;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--surface-1);
+  border: 1px solid var(--border-2);
+  border-radius: var(--pill);
+  padding: 7px 15px;
+  cursor: pointer;
+}
+.pf__sa:hover { border-color: var(--accent); }
+.pf__sa.is-active {
+  background: var(--text-primary);
+  color: var(--surface-1);
+  border-color: var(--text-primary);
+}
+.pf__sa--add { color: var(--accent); border-style: dashed; }
+.pf__sa--add:hover { border-color: var(--accent); }
+
+/* ---- domain breakdown (Cash / Coins / Perps) ---- */
+.pf__domains {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0 8px;
+}
+.pf__domain {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: left;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 12px 14px;
+  cursor: pointer;
+  font: inherit;
+  font-family: var(--sans);
+}
+.pf__domain:hover { border-color: var(--accent); }
+.pf__domain.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.pf__domain--static { cursor: default; }
+.pf__domain--static:hover { border-color: var(--border); }
+.pf__domain-k {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+.pf__domain-caret { color: var(--text-muted); font-weight: 700; font-size: 14px; }
+
+/* Perps performance chart header */
+.pf__pnl { margin: 8px 0 4px; }
+.pf__pnl-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+.pf__pnl-note {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.pf__domain-v {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+.pf__domain-pending {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--serious);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- per-wallet bars ---- */
+.pf__wallets {
+  margin-top: 28px;
+}
+
+.pf__wallets-head {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+
+/* ---- per-asset holdings list (domain drill-down) ---- */
+.pf__holdings {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pf__holdings-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.pf__holdings-hint {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.pf__hrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-1);
+  text-align: left;
+  font: inherit;
+  color: var(--text-primary);
+}
+
+.pf__hrow--btn {
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+.pf__hrow--btn:hover {
+  border-color: var(--accent);
+  background: var(--surface-2);
+}
+
+.pf__hrow-lead {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.pf__hrow-asset {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.pf__hrow-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: capitalize;
+}
+
+.pf__hrow-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pf__hrow-val {
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.pf__hrow-val.pos {
+  color: var(--delta-good-text);
+}
+.pf__hrow-val.neg {
+  color: var(--critical);
+}
+
+/* the tappable value cell (perp rows): $ P&L ↔ % ↔ price. Dotted underline hints it's interactive. */
+.pf__hrow-toggle {
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--border);
+}
+.pf__hrow-toggle:hover {
+  text-decoration-color: var(--accent);
+}
+
+.pf__hrow-caret {
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+/* a book (sub_account) groups its wallets under a header with the book's total */
+.pf__group {
+  margin-bottom: 20px;
+}
+
+.pf__group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 2px 8px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 10px;
+}
+
+.pf__group-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.pf__group-total {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.pf__bars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pf__bar-row {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: border-color 0.12s ease;
+}
+
+.pf__bar-row:hover:not(:disabled) {
+  border-color: var(--series-1);
+}
+
+.pf__bar-row:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.pf__bar-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.pf__bar-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.pf__bar-addr {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.pf__bar-value {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pf__bar-track {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--baseline);
+  overflow: hidden;
+}
+
+.pf__bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--series-1);
+  min-width: 2px;
+}
+
+/* ---- drill-down header ---- */
+.pf__detail-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.pf__back {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+.pf__back:hover {
+  color: var(--text-primary);
+}
+
+.pf__detail-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* first-run onboarding (no sub-accounts yet) — replaces the tile grid until an account exists */
+.pf__onboard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  padding: 30px 22px;
+  margin-top: 8px;
+  background: var(--surface-2, rgba(140, 140, 150, 0.07));
+  border: 1px solid var(--border, rgba(140, 140, 150, 0.16));
+  border-radius: 16px;
+}
+.pf__onboard-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text, inherit);
+}
+.pf__onboard-sub {
+  margin: 0;
+  max-width: 340px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-muted, #8a8f98);
+}
+.pf__onboard-btn {
+  margin-top: 6px;
+  font: inherit;
+  font-weight: 700;
+  border: none;
+  border-radius: 11px;
+  padding: 11px 22px;
+  cursor: pointer;
+  background: var(--accent, #3457ff);
+  color: #fff;
+}
+.pf__onboard-link {
+  background: none;
+  border: none;
+  color: var(--accent, #3457ff);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 2px 0;
+}
+
+/* subtle "still reconciling this address" hint under the hero (non-blocking; tiles still show at $0) */
+.pf__hero-sync {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--text-muted, #8a8f98);
+  opacity: 0.9;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pf__hero-sync { animation: pf-sync-pulse 1.6s ease-in-out infinite; }
+}
+@keyframes pf-sync-pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+/* per-position Close on the Perps tile */
+.pf__hrow-close {
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 8px;
+  cursor: pointer;
+  background: transparent;
+  color: var(--danger, #ff5a5f);
+  border: 1px solid var(--danger, #ff5a5f);
+}
+.pf__hrow-close:hover { background: rgba(255, 90, 95, 0.1); }
+
+.pf__close { display: flex; flex-direction: column; gap: 12px; }
+.pf__close-body { margin: 0; font-size: 14px; line-height: 1.55; color: var(--text, inherit); }
+.pf__close-err { font-size: 13px; color: var(--danger, #ff5a5f); }
+.pf__close-danger {
+  font: inherit; font-weight: 700; border: none; border-radius: 12px; padding: 13px; cursor: pointer;
+  background: var(--danger, #ff5a5f); color: #fff;
+}
+.pf__close-danger:disabled { opacity: 0.55; cursor: default; }
+.pf__close-cancel {
+  font: inherit; font-weight: 600; border: none; border-radius: 12px; padding: 11px; cursor: pointer;
+  background: var(--surface-3, rgba(140, 140, 150, 0.14)); color: var(--text, inherit);
+}

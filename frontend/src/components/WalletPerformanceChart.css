@@ -1,0 +1,210 @@
+.wperf {
+  margin-top: 4px;
+}
+
+.wperf__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.wperf__value {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.wperf__delta {
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.wperf__delta.pos {
+  color: var(--delta-good-text);
+}
+
+.wperf__delta.neg {
+  color: var(--critical);
+}
+
+.wperf__delta-pct {
+  font-weight: 600;
+}
+
+.wperf__delta-win {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.wperf__note {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 4px 0 0;
+}
+
+/* segmented toggle (Performance / Value) */
+.wperf__toggle {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.wperf__toggle button {
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--surface-1);
+  color: var(--text-muted);
+  border: none;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.wperf__toggle button.is-active {
+  background: var(--series-1);
+  color: #fff;
+}
+
+.wperf__chart {
+  position: relative;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.wperf__svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  cursor: crosshair;
+}
+
+.wperf__baseline {
+  stroke: var(--baseline);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.wperf__line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.wperf__line.pos {
+  stroke: var(--series-1);
+}
+
+.wperf__line.neg {
+  stroke: var(--critical);
+}
+
+.wperf__area {
+  stroke: none;
+}
+
+.wperf__area.pos {
+  fill: var(--series-1);
+  opacity: 0.1;
+}
+
+.wperf__area.neg {
+  fill: var(--critical);
+  opacity: 0.1;
+}
+
+.wperf__dot.pos {
+  fill: var(--series-1);
+}
+
+.wperf__dot.neg {
+  fill: var(--critical);
+}
+
+.wperf__crosshair {
+  stroke: var(--baseline);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+  vector-effect: non-scaling-stroke;
+}
+
+.wperf__hoverdot {
+  fill: var(--text-primary);
+  pointer-events: none;
+}
+
+.wperf__tip {
+  position: absolute;
+  top: -4px;
+  transform: translateX(-50%);
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  z-index: 2;
+}
+
+.wperf__tip-when {
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.wperf__tip-val strong {
+  color: var(--text-primary);
+}
+
+.wperf__axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.wperf__empty {
+  color: var(--text-muted);
+  font-size: 13px;
+  text-align: center;
+  padding: 40px 0;
+}
+
+/* window selector (1D / 1W / 1M / ALL) */
+.wperf__windows {
+  display: flex;
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.wperf__windows button {
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  background: none;
+  color: var(--text-muted);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 5px 12px;
+  cursor: pointer;
+}
+
+.wperf__windows button:hover {
+  color: var(--text-secondary);
+}
+
+.wperf__windows button.is-active {
+  color: var(--text-primary);
+  border-color: var(--border);
+  background: var(--surface-1);
+}

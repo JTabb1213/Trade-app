@@ -1,0 +1,121 @@
+.strategy-card {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.strategy-card__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.strategy-card__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.strategy-card__label {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.strategy-card__info-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1;
+}
+
+.strategy-card__info-btn:hover {
+  color: var(--text-secondary);
+}
+
+.strategy-card__dir {
+  font-size: 11px;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.strategy-card__since {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.strategy-card__accounts {
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.strategy-card__blurb {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  background: var(--page-plane);
+  border: 1px solid var(--gridline);
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+
+.strategy-card__tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: 8px 16px;
+  margin-bottom: 12px;
+}
+
+.strategy-card__txns {
+  margin-top: 14px;
+  border-top: 1px solid var(--gridline);
+  padding-top: 10px;
+}
+
+.strategy-card__txns-toggle {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 4px 0;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-align: left;
+}
+
+.strategy-card__txns-toggle:hover {
+  color: var(--text-primary);
+}
+
+.strategy-card__txns-hint {
+  font-weight: 400;
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.strategy-card__txns-body {
+  margin-top: 10px;
+}

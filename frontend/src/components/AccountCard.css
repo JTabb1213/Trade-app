@@ -1,0 +1,43 @@
+.account-card {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  min-width: 240px;
+}
+
+.account-card__header {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--gridline);
+  margin-bottom: 4px;
+}
+
+.account-card__status {
+  color: var(--text-muted);
+  font-size: 13px;
+  padding: 12px 0;
+}
+
+.account-card__status--error {
+  color: var(--critical);
+}
+
+.account-card__tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 16px;
+}
+
+.account-card__note {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--gridline);
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--text-muted);
+}

@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+pydantic
+requests
+# --- agent-key trading control (onboard + trade): HL SDK, signing, secret encryption ---
+hyperliquid-python-sdk==0.24.0
+eth-account==0.13.7
+cryptography==48.0.1
+# --- deposit on-ramp (bridge_relay): Arbitrum RPC + contract calls for the gasless USDC->HL bridge ---
+web3==7.6.0

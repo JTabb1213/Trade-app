@@ -1,0 +1,109 @@
+/* App.css — the responsive shell. Desktop: a sticky top bar with brand + horizontal nav + avatar. Mobile
+   (<=720px): the top nav collapses and a fixed bottom tab bar takes over (Robinhood/Phantom pattern). */
+
+.app {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- top bar ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 20px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: saturate(1.4) blur(10px);
+  -webkit-backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar__back {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--border-2);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  padding: 0;
+}
+.topbar__back svg { width: 18px; height: 18px; }
+.topbar__back:hover { border-color: var(--accent); color: var(--accent); }
+
+.topbar__brand { display: flex; align-items: center; gap: 9px; flex: none; }
+.topbar__mark {
+  width: 28px; height: 28px; border-radius: 8px;
+  background: linear-gradient(135deg, var(--accent), #7c5bff);
+  color: #fff; font-weight: 800; font-size: 15px; display: grid; place-items: center;
+}
+.topbar__name { font-weight: 800; font-size: 18px; letter-spacing: -0.02em; color: var(--ink); }
+
+.topbar__nav { display: flex; gap: 2px; flex: 1; }
+.topbar__nav button {
+  font: inherit; font-family: var(--sans); font-size: 13.5px; font-weight: 600;
+  color: var(--ink-3); background: none; border: none;
+  padding: 8px 13px; border-radius: var(--pill); cursor: pointer;
+}
+.topbar__nav button:hover { color: var(--ink); background: var(--surface-2); }
+.topbar__nav button.is-active { color: var(--accent); background: var(--accent-soft); }
+
+.topbar__actions { display: flex; align-items: center; gap: 10px; flex: none; margin-left: auto; }
+
+.topbar__refresh {
+  font: inherit; font-family: var(--sans); font-weight: 600; font-size: 13px;
+  background: var(--surface); color: var(--ink);
+  border: 1px solid var(--border-2); border-radius: var(--pill);
+  padding: 7px 14px; cursor: pointer;
+}
+.topbar__refresh:hover:not(:disabled) { border-color: var(--accent); }
+.topbar__refresh:disabled { color: var(--ink-3); cursor: default; }
+
+/* ---------- main ---------- */
+.app__main {
+  flex: 1;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.app__error { color: var(--critical); margin-bottom: 16px; font-size: 14px; }
+
+/* ---------- bottom tab bar (mobile only) ---------- */
+.tabbar { display: none; }
+
+@media (max-width: 720px) {
+  .topbar__nav { display: none; }
+
+  .app__main { padding-bottom: 88px; } /* clear the fixed bottom bar */
+
+  .tabbar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 60;
+    display: flex;
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+  .tabbar button {
+    flex: 1;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    background: none; border: none; cursor: pointer;
+    padding: 9px 0 10px;
+    color: var(--ink-3);
+    font: inherit; font-family: var(--sans); font-size: 10.5px; font-weight: 600;
+  }
+  .tabbar button svg { width: 22px; height: 22px; }
+  .tabbar button.is-active { color: var(--accent); }
+}

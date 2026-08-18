@@ -1,0 +1,44 @@
+.receive__qr {
+  display: flex;
+  justify-content: center;
+  margin: 16px auto 0;
+  width: fit-content;
+  padding: 14px;
+  background: #ffffff; /* QR needs a light ground to scan reliably, in either theme */
+  border-radius: 14px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+.receive__box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 12px;
+  background: var(--surface-2, rgba(140, 140, 150, 0.08));
+  border: 1px solid var(--border, rgba(140, 140, 150, 0.2));
+  border-radius: 12px;
+}
+.receive__addr {
+  flex: 1;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  word-break: break-all;
+  line-height: 1.4;
+  color: var(--text, inherit);
+}
+.receive__copy {
+  flex-shrink: 0;
+  font: inherit;
+  font-weight: 700;
+  font-size: 13px;
+  border: none;
+  border-radius: 9px;
+  padding: 8px 14px;
+  cursor: pointer;
+  background: var(--accent, #3457ff);
+  color: #fff;
+}
+.receive__copy.is-copied {
+  background: var(--good, #2ec785);
+}

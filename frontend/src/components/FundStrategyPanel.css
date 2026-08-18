@@ -1,0 +1,153 @@
+.fund {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.fund--empty {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.fund__heading {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.fund__hint,
+.fund__note {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.fund__error {
+  font-size: 13px;
+  color: var(--critical);
+  word-break: break-word;
+}
+
+.fund__done {
+  font-size: 13px;
+  color: var(--good, #22c55e);
+}
+
+.fund__done a {
+  color: var(--series-1);
+}
+
+.fund__form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.fund__row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.fund__field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  flex: 1;
+  min-width: 160px;
+}
+
+.fund__field input,
+.fund__field select {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: normal;
+  background: var(--page-plane);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+
+.fund__key {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.fund__field input:focus,
+.fund__field select:focus {
+  outline: none;
+  border-color: var(--series-1);
+}
+
+.fund__review-btn {
+  align-self: flex-start;
+  font: inherit;
+  font-weight: 600;
+  background: var(--series-1);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 18px;
+  cursor: pointer;
+}
+
+.fund__review-btn:disabled {
+  background: var(--page-plane);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  cursor: default;
+}
+
+.fund__review {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--surface-1);
+  border: 1px solid var(--serious);
+  border-radius: 8px;
+  padding: 14px;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.fund__actions {
+  display: flex;
+  gap: 10px;
+}
+
+.fund__confirm {
+  font: inherit;
+  font-weight: 600;
+  background: var(--series-1);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 18px;
+  cursor: pointer;
+}
+
+.fund__cancel {
+  font: inherit;
+  font-size: 13px;
+  background: none;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 16px;
+  cursor: pointer;
+}

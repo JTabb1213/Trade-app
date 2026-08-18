@@ -1,0 +1,86 @@
+.dact {
+  display: flex;
+  gap: 10px;
+  margin: 4px 0 18px;
+}
+.dact__btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 6px;
+  background: var(--surface-2, rgba(140, 140, 150, 0.08));
+  border: 1px solid var(--border, rgba(140, 140, 150, 0.16));
+  border-radius: 14px;
+  color: var(--text, inherit);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.12s ease, transform 0.06s ease;
+}
+.dact__btn:hover {
+  background: var(--surface-3, rgba(140, 140, 150, 0.14));
+}
+.dact__btn:active {
+  transform: translateY(1px);
+}
+.dact__btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.dact__circ {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent-soft, rgba(52, 87, 255, 0.14));
+  color: var(--accent, #3457ff);
+}
+.dact__circ svg {
+  width: 20px;
+  height: 20px;
+}
+
+.dact__picker {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 14px;
+  font-size: 12px;
+  color: var(--text-muted, #8a8f98);
+}
+.dact__picker select {
+  font: inherit;
+  padding: 9px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--border, rgba(140, 140, 150, 0.2));
+  background: var(--surface, transparent);
+  color: var(--text, inherit);
+}
+
+/* "fund your perp account first" prompt (shown when enabling trading with $0 collateral) */
+.dact__note {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.dact__note p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text, inherit);
+}
+.dact__note-btn {
+  align-self: flex-start;
+  font: inherit;
+  font-weight: 700;
+  border: none;
+  border-radius: 11px;
+  padding: 11px 20px;
+  cursor: pointer;
+  background: var(--accent, #3457ff);
+  color: #fff;
+}

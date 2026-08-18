@@ -1,0 +1,44 @@
+# .gitignore — this repo is a portfolio excerpt of a larger private trading app. Nothing here should ever
+# require a real secret to build/run for demo purposes, but these rules exist as a hard backstop in case a
+# real .env or database ever gets copied in locally during development.
+
+# ---- secrets: every .env, anywhere in the tree (keep the .example templates) ----
+.env
+.env.*
+!.env.example
+!.env.*.example
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.*.example
+
+# ---- databases + their WAL/SHM siblings ----
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# ---- keys / certs, just in case ----
+*.pem
+*.key
+*.p12
+
+# ---- python ----
+backend/venv/
+backend/.venv/
+**/__pycache__/
+*.pyc
+*.bak_*
+
+# ---- node / frontend build ----
+frontend/node_modules/
+frontend/dist/
+
+# ---- logs ----
+*.log
+
+# ---- OS / editor ----
+.DS_Store
+.vscode/
+.idea/

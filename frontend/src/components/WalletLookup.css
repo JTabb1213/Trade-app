@@ -1,0 +1,226 @@
+.wallet-lookup__search {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.wallet-lookup__input {
+  flex: 1;
+  font: inherit;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 14px;
+  background: var(--surface-1);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 9px 12px;
+}
+
+.wallet-lookup__input::placeholder {
+  color: var(--text-muted);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.wallet-lookup__input:focus {
+  outline: none;
+  border-color: var(--series-1);
+}
+
+.wallet-lookup__btn {
+  font: inherit;
+  font-weight: 600;
+  background: var(--series-1);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 9px 20px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.wallet-lookup__btn:disabled {
+  background: var(--surface-1);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  cursor: default;
+}
+
+.wallet-lookup__error {
+  color: var(--critical);
+  font-size: 13px;
+  margin-bottom: 16px;
+  word-break: break-word;
+}
+
+.wallet-lookup__result {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.wallet-lookup__address {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  color: var(--text-secondary);
+  word-break: break-all;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--gridline);
+}
+
+.wallet-lookup__section {
+  margin-top: 16px;
+}
+
+.wallet-lookup__heading {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin: 0 0 10px;
+}
+
+.wallet-lookup__heading-tag {
+  color: var(--series-1);
+}
+
+.wallet-lookup__subheading {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin: 16px 0 8px;
+}
+
+.wallet-lookup__empty {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.wallet-lookup__sub {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 6px 0;
+}
+
+.wallet-lookup__sub-strategy {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.wallet-lookup__sub-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.wallet-lookup__sub-meta {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.wallet-lookup__sub-none {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.wallet-lookup__badge {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border-radius: 4px;
+  padding: 1px 7px;
+}
+
+.wallet-lookup__badge.is-active {
+  color: var(--delta-good-text);
+  border: 1px solid var(--good);
+}
+
+.wallet-lookup__badge.is-paused {
+  color: var(--serious);
+  border: 1px solid var(--serious);
+}
+
+.wallet-lookup__tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px 20px;
+}
+
+/* clickable per-asset holdings list (Wallets-tab local view) */
+.wallet-lookup__holdings {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.wallet-lookup__hrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--surface-1);
+  text-align: left;
+  font: inherit;
+  color: var(--text-primary);
+}
+.wallet-lookup__hrow--btn {
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+.wallet-lookup__hrow--btn:hover {
+  border-color: var(--accent);
+  background: var(--surface-2);
+}
+
+.wallet-lookup__hrow-lead {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.wallet-lookup__hrow-asset {
+  font-size: 14px;
+  font-weight: 700;
+}
+.wallet-lookup__hrow-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: capitalize;
+}
+.wallet-lookup__hrow-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.wallet-lookup__hrow-val {
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.wallet-lookup__hrow-caret {
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.wallet-lookup__warnings {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--gridline);
+}
+
+.wallet-lookup__warning {
+  font-size: 12px;
+  color: var(--serious);
+  word-break: break-word;
+}

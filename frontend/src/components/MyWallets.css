@@ -1,0 +1,742 @@
+.mywallets {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mywallets__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mywallets__user {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.mywallets__logout {
+  font: inherit;
+  font-size: 13px;
+  background: var(--surface-1);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+
+.mywallets__error {
+  color: var(--critical);
+  font-size: 13px;
+  word-break: break-word;
+}
+
+.mywallets__notice {
+  color: var(--serious);
+  background: color-mix(in srgb, var(--serious) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--serious) 35%, transparent);
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 13px;
+  word-break: break-word;
+}
+
+.mywallets__toolbar {
+  display: flex;
+  gap: 10px;
+}
+
+.mywallets__addbtn--ghost {
+  background: var(--surface-1);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+
+.mywallets__detail-book {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.mywallets__addbtn {
+  font: inherit;
+  font-weight: 600;
+  font-size: 14px;
+  background: var(--series-1);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+/* Add form -------------------------------------------------------------- */
+.mywallets__addform {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+/* Import mode switch (Import key / Watch only) */
+.mywallets__modes {
+  display: flex;
+  gap: 4px;
+  background: var(--page-plane);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 3px;
+}
+
+.mywallets__mode {
+  flex: 1;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  background: none;
+  color: var(--text-secondary);
+  border: none;
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.mywallets__mode--active {
+  background: var(--surface-1);
+  color: var(--text-primary);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+.mywallets__field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.mywallets__field input {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: normal;
+  background: var(--page-plane);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 9px 12px;
+}
+
+.mywallets__address-input {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important;
+}
+
+.mywallets__field input::placeholder {
+  color: var(--text-muted);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.mywallets__field input:focus {
+  outline: none;
+  border-color: var(--series-1);
+}
+
+.mywallets__hint {
+  font-size: 12px;
+  color: var(--serious);
+}
+
+.mywallets__save {
+  align-self: flex-start;
+  font: inherit;
+  font-weight: 600;
+  background: var(--series-1);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 9px 20px;
+  cursor: pointer;
+}
+
+.mywallets__save:disabled {
+  background: var(--page-plane);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  cursor: default;
+}
+
+/* Wallet list ----------------------------------------------------------- */
+.mywallets__status {
+  font-size: 14px;
+  color: var(--text-secondary);
+  padding: 8px 0;
+}
+
+.mywallets__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mywallet-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 12px 6px 16px;
+}
+
+.mywallet-row:hover {
+  border-color: var(--series-1);
+}
+
+.mywallet-row__open {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+  text-align: left;
+  font: inherit;
+  background: none;
+  border: none;
+  padding: 6px 0;
+  cursor: pointer;
+}
+
+.mywallet-row__name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.mywallet-row__addr {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.mywallet-row__actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.mywallet-row__move {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.mywallet-row__move select {
+  font: inherit;
+  font-size: 13px;
+  text-transform: none;
+  letter-spacing: normal;
+  background: var(--page-plane);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 8px;
+}
+
+.mywallet-row__delete {
+  font: inherit;
+  font-size: 12px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.mywallet-row__delete:hover {
+  color: var(--critical);
+}
+
+/* Books ----------------------------------------------------------------- */
+.mywallets__books {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.book {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.book__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.book__name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.book__tag {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--series-1);
+  background: color-mix(in srgb, var(--series-1) 15%, transparent);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.book__count {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.book__delete {
+  margin-left: auto;
+  font: inherit;
+  font-size: 12px;
+  background: none;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+.book__delete:hover {
+  color: var(--critical);
+  border-color: var(--critical);
+}
+
+.book__empty {
+  font-size: 13px;
+  color: var(--text-muted);
+  padding: 10px 16px;
+  background: var(--surface-1);
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+}
+
+/* Selected-wallet detail ------------------------------------------------ */
+.mywallets__detail-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.mywallets__back {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  background: none;
+  color: var(--series-1);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.mywallets__detail-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.mywallets__detail-book {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 6px;
+  padding: 3px 8px;
+}
+
+/* Enable-trading control (TradeToggle) ---------------------------------- */
+.tradetoggle {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.tradetoggle__on {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+
+.tradetoggle__badge {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--good, #22c55e);
+}
+
+.tradetoggle__note {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.tradetoggle__disable {
+  margin-left: auto;
+  font: inherit;
+  font-size: 12px;
+  background: var(--page-plane);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 12px;
+  cursor: pointer;
+}
+
+.tradetoggle__disable:hover {
+  color: var(--critical);
+  border-color: var(--critical);
+}
+
+.tradetoggle__enable {
+  align-self: flex-start;
+  font: inherit;
+  font-weight: 600;
+  font-size: 13px;
+  background: var(--series-1);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 7px 16px;
+  cursor: pointer;
+}
+
+.tradetoggle__form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.tradetoggle__modes {
+  display: flex;
+  gap: 4px;
+  background: var(--page-plane);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 3px;
+}
+
+.tradetoggle__mode {
+  flex: 1;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  background: none;
+  color: var(--text-secondary);
+  border: none;
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.tradetoggle__mode--active {
+  background: var(--surface-1);
+  color: var(--text-primary);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+.tradetoggle__desc {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.45;
+}
+
+.tradetoggle__field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.tradetoggle__input {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 14px;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: normal;
+  background: var(--page-plane);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 9px 12px;
+}
+
+.tradetoggle__input:focus {
+  outline: none;
+  border-color: var(--series-1);
+}
+
+.tradetoggle__hint {
+  font-size: 12px;
+  color: var(--serious);
+}
+
+.tradetoggle__linkbtn {
+  align-self: flex-start;
+  font: inherit;
+  font-size: 12px;
+  background: none;
+  color: var(--series-1);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.tradetoggle__linkbtn:hover {
+  text-decoration: underline;
+}
+
+.tradetoggle__actions {
+  display: flex;
+  gap: 10px;
+}
+
+.tradetoggle__save {
+  font: inherit;
+  font-weight: 600;
+  background: var(--series-1);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 18px;
+  cursor: pointer;
+}
+
+.tradetoggle__save:disabled {
+  background: var(--page-plane);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  cursor: default;
+}
+
+.tradetoggle__cancel {
+  font: inherit;
+  font-size: 13px;
+  background: none;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+.tradetoggle__error {
+  font-size: 13px;
+  color: var(--critical);
+  word-break: break-word;
+}
+
+.mywallet-row__trade {
+  margin-left: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--good, #22c55e);
+}
+
+.mywallet-row__watch {
+  margin-left: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* ---- Phase B: round money-action buttons (detail view) ---- */
+.wallet-actions {
+  display: flex;
+  gap: 10px;
+  margin: 18px 0 22px;
+  flex-wrap: wrap;
+}
+
+.wallet-action {
+  flex: 1 1 0;
+  min-width: 84px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  font-family: var(--sans);
+  color: var(--text-secondary);
+}
+.wallet-action span:last-child { font-size: 12.5px; font-weight: 600; }
+
+.wallet-action__circ {
+  width: 54px;
+  height: 54px;
+  border-radius: var(--pill);
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  transition: transform 0.12s ease;
+}
+.wallet-action__circ svg { width: 22px; height: 22px; }
+.wallet-action:hover:not(:disabled) .wallet-action__circ { transform: translateY(-2px); }
+.wallet-action:disabled { opacity: 0.45; cursor: default; }
+
+/* the reused money-action panels drop their trailing margin inside a sheet */
+.sheet .deposit,
+.sheet .transfer,
+.sheet .withdraw { margin-bottom: 0; }
+
+/* network dropdown in the import sheet */
+.mywallets__select {
+  -webkit-appearance: none;
+  appearance: none;
+  font: inherit;
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--text-primary);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 14px;
+  cursor: pointer;
+}
+.mywallets__select:focus-visible { border-color: var(--accent); }
+
+/* acknowledgment for raw-key imports (not covered by the secret phrase) */
+.mywallets__ack {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  cursor: pointer;
+}
+.mywallets__ack input {
+  margin-top: 2px;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.mywallets__ack strong { color: var(--text-primary); }
+
+/* delete-wallet confirmation (in a Sheet) */
+.mywallets__confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.mywallets__confirm-body {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+.mywallets__confirm-body strong { color: var(--text-primary); }
+.mywallets__confirm-danger {
+  font: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  color: #fff;
+  background: var(--critical);
+  border: none;
+  border-radius: 12px;
+  padding: 13px;
+  cursor: pointer;
+}
+.mywallets__confirm-danger:hover { filter: brightness(1.06); }
+.mywallets__confirm-cancel {
+  font: inherit;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-secondary);
+  background: none;
+  border: none;
+  padding: 6px;
+  cursor: pointer;
+}
+
+/* wallet manager: full-address display + copy (detail view) */
+.mywallet-addr {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 16px;
+  padding: 11px 12px;
+  background: var(--surface-2, rgba(140, 140, 150, 0.08));
+  border: 1px solid var(--border, rgba(140, 140, 150, 0.18));
+  border-radius: 12px;
+}
+.mywallet-addr__val {
+  flex: 1;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  word-break: break-all;
+  line-height: 1.4;
+  color: var(--text, inherit);
+}
+.mywallet-addr__copy {
+  flex-shrink: 0;
+  font: inherit;
+  font-weight: 700;
+  font-size: 12px;
+  border: none;
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+  background: var(--accent, #3457ff);
+  color: #fff;
+}
+.mywallet-addr__copy.is-copied {
+  background: var(--good, #2ec785);
+}
+.mywallets__remove-link {
+  margin-top: 18px;
+  background: none;
+  border: none;
+  color: var(--danger, #ff5a5f);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 4px 0;
+}

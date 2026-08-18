@@ -1,0 +1,92 @@
+.equity-curve {
+  position: relative;
+  width: 100%;
+}
+
+.equity-curve--empty {
+  color: var(--text-muted);
+  font-size: 12px;
+  padding: 32px 0;
+  text-align: center;
+}
+
+.equity-curve__svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.equity-curve__baseline {
+  stroke: var(--baseline);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.equity-curve__line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.equity-curve__line.pos {
+  stroke: var(--series-1);
+}
+
+.equity-curve__line.neg {
+  stroke: var(--critical);
+}
+
+.equity-curve__area {
+  stroke: none;
+}
+
+.equity-curve__area.pos {
+  fill: var(--series-1);
+  opacity: 0.1;
+}
+
+.equity-curve__area.neg {
+  fill: var(--critical);
+  opacity: 0.1;
+}
+
+.equity-curve__dot.pos {
+  fill: var(--series-1);
+}
+
+.equity-curve__dot.neg {
+  fill: var(--critical);
+}
+
+.equity-curve__hit {
+  fill: transparent;
+  cursor: crosshair;
+}
+
+.equity-curve__hoverdot {
+  fill: var(--text-primary);
+  pointer-events: none;
+}
+
+.equity-curve__tip {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.equity-curve__tip-sym {
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}

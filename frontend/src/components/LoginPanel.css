@@ -1,0 +1,141 @@
+.login-panel {
+  display: flex;
+  justify-content: center;
+  padding: 48px 16px;
+}
+
+.login-panel__form {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px;
+  width: 100%;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.login-panel__form h2 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+
+.login-panel__sub {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin: 0 0 4px;
+  line-height: 1.4;
+}
+
+.login-panel__form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.login-panel__form input {
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--page-plane);
+  color: var(--text-primary);
+}
+
+.login-panel__form button[type='submit'] {
+  font: inherit;
+  font-weight: 600;
+  background: var(--series-1);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 10px;
+  margin-top: 4px;
+  cursor: pointer;
+}
+
+.login-panel__form button[type='submit']:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.login-panel__toggle {
+  font: inherit;
+  font-size: 12px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px 0 0;
+}
+
+.login-panel__toggle:hover {
+  color: var(--text-secondary);
+}
+
+.login-panel__error {
+  color: var(--critical);
+  font-size: 13px;
+}
+
+/* login/unlock spinner (the 600k-iteration KDF takes a beat — show it's working) */
+.login-panel__loading {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.login-panel__spinner {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-top-color: currentColor;
+  animation: lp-spin 0.7s linear infinite;
+  display: inline-block;
+  flex: none;
+}
+@keyframes lp-spin {
+  to { transform: rotate(360deg); }
+}
+.login-panel__note {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  text-align: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .login-panel__spinner { animation: none; }
+}
+
+/* "no account? create one" prompt shown after a failed sign-in */
+.login-panel__offer {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--accent-soft, rgba(52, 87, 255, 0.1));
+  border: 1px solid var(--accent, #3457ff);
+}
+.login-panel__offer-text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text, inherit);
+}
+.login-panel__offer-btn {
+  align-self: flex-start;
+  font: inherit;
+  font-weight: 700;
+  font-size: 13px;
+  border: none;
+  border-radius: 9px;
+  padding: 9px 16px;
+  cursor: pointer;
+  background: var(--accent, #3457ff);
+  color: #fff;
+}

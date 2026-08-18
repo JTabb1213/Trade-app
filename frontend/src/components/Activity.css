@@ -1,0 +1,175 @@
+/* Activity.css — the real-activity tables (round trips + transfers), shared by the Wallet Lookup
+   tab and the Strategies drill-down. Scoped under .activity so it never leaks into other tables. */
+
+.activity__summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.activity__scroll {
+  overflow-x: auto;
+}
+
+.activity__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.activity__table th {
+  text-align: left;
+  color: var(--text-muted);
+  font-weight: 500;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--gridline);
+  white-space: nowrap;
+}
+
+.activity__table th.num,
+.activity__table td.num {
+  text-align: right;
+}
+
+.activity__table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--gridline);
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.activity__table tbody tr:hover {
+  background: var(--page-plane);
+}
+
+.activity__coin {
+  font-weight: 600;
+}
+
+.activity__muted {
+  color: var(--text-muted);
+}
+
+.activity__table td.good {
+  color: var(--delta-good-text);
+}
+
+.activity__table td.bad {
+  color: var(--critical);
+}
+
+/* long/short chip — identity, not status: a subtle tinted pill, not a good/bad color */
+.activity__dir {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--border);
+}
+
+.activity__dir--long {
+  color: var(--series-1);
+}
+
+.activity__dir--short {
+  color: var(--serious);
+}
+
+.activity__badge {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--warning);
+  border: 1px solid var(--warning);
+}
+
+/* in / out / internal flow chip for transfers */
+.activity__flow {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--border);
+}
+
+.activity__flow--in {
+  color: var(--series-2);
+}
+
+.activity__flow--out {
+  color: var(--text-secondary);
+}
+
+.activity__flow--internal {
+  color: var(--text-muted);
+}
+
+.activity__empty {
+  color: var(--text-muted);
+  font-size: 13px;
+  padding: 8px 0;
+}
+
+.activity__warnings {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--warning);
+}
+
+/* ---- % P&L column emphasis ---- */
+.activity__pct { font-weight: 700; }
+
+/* ---- mobile trips list (Phase E): tappable rows that expand ---- */
+.activity__triplist { display: none; }
+
+.triprow {
+  border-top: 1px solid var(--border);
+}
+.triprow:first-child { border-top: none; }
+.triprow__sum {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 6px;
+  cursor: pointer;
+  list-style: none;
+}
+.triprow__sum::-webkit-details-marker { display: none; }
+.triprow__lead { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.triprow__coin {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.triprow__when { font-size: 11.5px; color: var(--text-muted); }
+.triprow__pct { font-weight: 700; font-variant-numeric: tabular-nums; }
+.triprow__chev { color: var(--text-muted); font-size: 18px; transition: transform 0.15s ease; }
+.triprow[open] .triprow__chev { transform: rotate(90deg); }
+.triprow__detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px 18px;
+  padding: 4px 6px 14px;
+  font-size: 12.5px;
+}
+.triprow__detail > div { display: flex; justify-content: space-between; gap: 10px; }
+.triprow__detail .triprow__k { color: var(--text-muted); }
+
+@media (max-width: 640px) {
+  .activity__scroll--trips { display: none; }
+  .activity__triplist { display: block; }
+}

@@ -1,0 +1,149 @@
+/* TradeSheet.css — the Markets Long/Short order sheet. Rendered inside the shared Sheet primitive. */
+
+.ts__msg { color: var(--text-secondary); font-size: 14px; text-align: center; padding: 18px 6px; line-height: 1.6; }
+
+.ts__form { display: flex; flex-direction: column; }
+
+/* long / short choice */
+.ts__choice { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0 4px; }
+.ts__ls {
+  padding: 16px 12px;
+  border-radius: 16px;
+  border: 1.5px solid var(--border-2);
+  background: var(--surface-1);
+  text-align: center;
+  cursor: pointer;
+  font: inherit;
+  font-family: var(--sans);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ts__ls-k { font-size: 17px; font-weight: 800; color: var(--text-primary); }
+.ts__ls-s { font-size: 11.5px; color: var(--text-muted); }
+.ts__ls--long.is-on { border-color: var(--good); background: var(--good-soft); }
+.ts__ls--long.is-on .ts__ls-k { color: var(--good); }
+.ts__ls--short.is-on { border-color: var(--bad); background: var(--bad-soft); }
+.ts__ls--short.is-on .ts__ls-k { color: var(--bad); }
+
+.ts__field { display: flex; flex-direction: column; gap: 7px; margin-top: 16px; }
+.ts__label { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); font-weight: 700; }
+.ts__lev-val { color: var(--text-primary); font-weight: 800; text-transform: none; letter-spacing: 0; }
+.ts__lev-max { color: var(--text-muted); font-weight: 600; text-transform: none; letter-spacing: 0; }
+
+.ts__input, .ts__select, .ts__lev-num {
+  font: inherit;
+  font-family: var(--sans);
+  font-size: 15px;
+  color: var(--text-primary);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  width: 100%;
+}
+.ts__select { -webkit-appearance: none; appearance: none; cursor: pointer; }
+.ts__input:focus-visible, .ts__select:focus-visible, .ts__lev-num:focus-visible { border-color: var(--accent); }
+
+/* leverage: slider + number */
+.ts__lev { display: flex; align-items: center; gap: 14px; }
+.ts__lev-num { width: 68px; text-align: center; padding: 11px 0; font-weight: 700; }
+.ts__slider {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  height: 6px;
+  border-radius: var(--pill);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+.ts__slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px; height: 22px; border-radius: var(--pill);
+  background: var(--surface-1); border: 2px solid var(--accent);
+  box-shadow: var(--shadow-sm); cursor: pointer;
+}
+.ts__slider::-moz-range-thumb {
+  width: 22px; height: 22px; border-radius: var(--pill);
+  background: var(--surface-1); border: 2px solid var(--accent); cursor: pointer;
+}
+
+.ts__primary {
+  width: 100%;
+  margin-top: 20px;
+  font: inherit;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 15px;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: 14px;
+  padding: 15px;
+  cursor: pointer;
+}
+.ts__primary:hover:not(:disabled) { filter: brightness(1.05); }
+.ts__primary:disabled { opacity: 0.5; cursor: default; }
+/* the primary action always uses the app accent (blue); Long/Short keep their semantic green/red only on
+   the choice toggle + the review text, not on the CTA. */
+.ts__primary--short { background: var(--accent); }
+
+.ts__ghost {
+  width: 100%;
+  margin-top: 9px;
+  font: inherit;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-secondary);
+  background: none;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.ts__review p { font-size: 15px; line-height: 1.6; color: var(--text-secondary); margin: 8px 0 0; }
+.ts__long { color: var(--good); }
+.ts__short { color: var(--bad); }
+
+.ts__error {
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--critical);
+  background: var(--bad-soft);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.ts__done { text-align: center; padding: 10px 6px; }
+.ts__done-mark {
+  width: 52px; height: 52px; margin: 6px auto 12px;
+  border-radius: var(--pill); background: var(--accent-soft, rgba(52, 87, 255, 0.14)); color: var(--accent);
+  display: grid; place-items: center; font-size: 26px; font-weight: 800;
+}
+.ts__done p { color: var(--text-secondary); font-size: 14px; margin: 0 0 6px; }
+
+.mono { font-family: var(--mono); }
+
+/* position mode (holding this asset): summary + Close/Add toggle */
+.ts__ls--plain.is-on { border-color: var(--accent); background: var(--accent-soft, rgba(52,87,255,0.12)); }
+.ts__ls--plain.is-on .ts__ls-k { color: var(--accent); }
+
+.ts__pos {
+  margin: 18px 0 4px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+}
+.ts__pos-row { display: flex; align-items: baseline; justify-content: space-between; }
+.ts__pos-side { font-size: 15px; font-weight: 800; letter-spacing: 0.03em; }
+.ts__pos-side.ts__long { color: var(--good); }
+.ts__pos-side.ts__short { color: var(--bad); }
+.ts__pos-size { font-size: 15px; font-weight: 700; color: var(--text-primary); }
+.ts__pos-meta {
+  display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px;
+  font-size: 12.5px; color: var(--text-muted);
+}
+.ts__pos-meta b { color: var(--text-secondary); font-weight: 700; }

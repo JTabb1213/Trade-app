@@ -1,0 +1,76 @@
+.tradetab {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tradetab__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tradetab__user {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.tradetab__logout {
+  font: inherit;
+  font-size: 13px;
+  background: var(--surface-1);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+
+.tradetab__error {
+  color: var(--critical);
+  font-size: 13px;
+  word-break: break-word;
+}
+
+.tradetab__status {
+  font-size: 14px;
+  color: var(--text-secondary);
+  padding: 8px 0;
+}
+
+.tradetab__selector {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  max-width: 360px;
+}
+
+.tradetab__selector select {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: normal;
+  background: var(--page-plane);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 9px 12px;
+}
+
+.tradetab__selector select:focus {
+  outline: none;
+  border-color: var(--series-1);
+}
+
+.tradetab__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}

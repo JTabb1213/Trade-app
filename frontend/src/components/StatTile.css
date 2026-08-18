@@ -1,0 +1,26 @@
+.stat-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 0;
+}
+
+.stat-tile__label {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.stat-tile__value {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-variant-numeric: normal; /* proportional figures for display-size numbers, per the skill */
+}
+
+.stat-tile__value--good {
+  color: var(--delta-good-text);
+}
+
+.stat-tile__value--bad {
+  color: var(--critical);
+}

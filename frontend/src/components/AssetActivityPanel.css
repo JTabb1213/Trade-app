@@ -1,0 +1,25 @@
+.assetact {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.assetact__section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.assetact__heading {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.assetact__empty {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}

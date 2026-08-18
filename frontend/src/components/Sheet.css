@@ -1,0 +1,75 @@
+/* Sheet.css — the bottom-sheet / dialog primitive. Scrim blurs the app behind it; the card slides up from
+   the bottom on mobile and floats centered (capped width) on desktop. */
+
+.sheet-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(6, 10, 20, 0.42);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: sheet-fade 0.16s ease;
+}
+
+.sheet {
+  width: 100%;
+  max-width: 460px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-bottom: none;
+  border-radius: 24px 24px 0 0;
+  box-shadow: var(--shadow-lg);
+  padding: 12px 20px 24px;
+  animation: sheet-up 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* desktop: center it as a floating dialog rather than a bottom sheet */
+@media (min-width: 640px) {
+  .sheet-scrim { align-items: center; }
+  .sheet {
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    animation: sheet-pop 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+.sheet__grab {
+  display: block;
+  width: 40px;
+  height: 5px;
+  padding: 0;
+  border: none;
+  border-radius: var(--pill);
+  background: var(--border-2);
+  margin: 0 auto 14px;
+  cursor: pointer;
+}
+
+.sheet__title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  text-align: center;
+  letter-spacing: -0.01em;
+}
+
+.sheet__subtitle {
+  margin-top: 4px;
+  text-align: center;
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+
+@keyframes sheet-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sheet-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes sheet-pop { from { transform: translateY(8px) scale(0.98); opacity: 0; } to { transform: none; opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet-scrim, .sheet { animation: none; }
+}

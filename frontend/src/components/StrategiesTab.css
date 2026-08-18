@@ -1,0 +1,63 @@
+.strategies-tab__controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.strategies-tab__cost {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.strategies-tab__cost input {
+  font: inherit;
+  width: 72px;
+  background: var(--surface-1);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 4px 8px;
+  text-align: right;
+}
+
+/* the date picker needs room + left-aligns, unlike the narrow numeric cost input */
+.strategies-tab__cost input[type='date'] {
+  width: auto;
+  text-align: left;
+}
+
+.strategies-tab__clear {
+  font: inherit;
+  font-size: 12px;
+  background: var(--surface-1);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+.strategies-tab__clear:hover {
+  color: var(--text-primary);
+}
+
+.strategies-tab__note {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.strategies-tab__error {
+  color: var(--critical);
+  margin-bottom: 16px;
+}
+
+.strategies-tab__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 16px;
+}
