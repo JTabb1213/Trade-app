@@ -33,19 +33,3 @@ backend/    FastAPI app — routes, services (identity/auth, Hyperliquid client,
             candles, live prices), SQLite schema
 frontend/   React + TypeScript SPA — trading UI, portfolio views, the client-side keystore/signing layer
 ```
-
-## Running locally
-
-Both folders ship a `.env.example` — copy to `.env` and fill in the values you need (most features degrade
-gracefully without them; see the comments in `backend/.env.example`). This excerpt doesn't include the
-database schema files or the trading-bot processes some optional features integrate with, so a subset of
-routes won't have live data to show without those.
-
-```bash
-# backend
-cd backend && pip install -r requirements.txt
-uvicorn app.server:app --reload --port 8000
-
-# frontend
-cd frontend && npm install && npm run dev
-```
